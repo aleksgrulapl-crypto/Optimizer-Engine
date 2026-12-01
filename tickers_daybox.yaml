@@ -1069,7 +1069,7 @@ time_budget_seconds_per_ticker: 3600
 optimization:
   # randomized = checkpointed, resumable random-order walk (spreads samples across the 566M-point grid);
   # full = whole grid in lexicographic order (only the last parameters vary in early windows)
-  search_mode: randomized
+  search_mode: full
   filters:
     min_win_rate: 0.60        # at least 60% win rate
     min_profit_factor: 1.8    # profit factor of at least 1.8
