@@ -124,8 +124,15 @@ def merge_with_defaults(config: Dict[str, Any]) -> Dict[str, Any]:
     return merged
 
 
-def load_config() -> Dict[str, Any]:
-    yaml_config = load_yaml_config("tickers.yaml")
+def strategy_config_path(strategy: str = DEFAULT_STRATEGY) -> str:
+    """Per-strategy config (tickers_<strategy>.yaml) so each strategy keeps its
+    own Status values; falls back to the legacy shared tickers.yaml."""
+    path = f"tickers_{normalize_strategy(strategy)}.yaml"
+    return path if Path(path).exists() else "tickers.yaml"
+
+
+def load_config(strategy: str = DEFAULT_STRATEGY) -> Dict[str, Any]:
+    yaml_config = load_yaml_config(strategy_config_path(strategy))
     if yaml_config:
         return merge_with_defaults(yaml_config)
     json_config = load_json_config("tickers.json")
@@ -503,8 +510,11 @@ def _run_timeframe(
 ) -> Dict[str, Any]:
     optimization_config = config.get("optimization", {}) or {}
     rounds = _read_positive_int(optimization_config.get("rounds_per_timeframe", 1), 1)
-    if str(optimization_config.get("search_mode", "randomized")).strip().lower() == "full":
-        rounds = 1  # one checkpointed window per cycle; the next cycle resumes from it
+    exhaustive = str(optimization_config.get("search_mode", "randomized")).strip().lower() == "full"
+    if exhaustive:
+        # Keep running checkpointed windows until a better suitable candidate
+        # appears or the whole grid is exhausted.
+        rounds = sys.maxsize
     strong_filters = {
         **STRONG_FILTERS,
         **(optimization_config.get("strong_filters", {}) or {}),
@@ -513,13 +523,15 @@ def _run_timeframe(
     _, _, baseline_score, _ = _load_completed_state(
         label, "grid", config.get("strategy", DEFAULT_STRATEGY)
     )
-    round_budget = max(1.0, timeframe_budget / rounds)
+    round_budget = max(1.0, timeframe_budget / (1 if exhaustive else rounds))
     symbol = str(ticker.get("symbol", "")).strip().upper()
     timeframe = str(ticker.get("timeframe", "")).strip().lower()
 
     result: Dict[str, Any] = {}
     for round_index in range(1, rounds + 1):
-        print(f"{symbol} {timeframe}: round {round_index}/{rounds} ({round_budget:.0f}s)")
+        total = "until done" if exhaustive else f"{round_index}/{rounds} ({round_budget:.0f}s)"
+        print(f"{symbol} {timeframe}: round {round_index} {total}" if exhaustive
+              else f"{symbol} {timeframe}: round {total}")
         result = _run_grid_cycle(ticker, grid, config, round_budget, baseline_score)
         _append_progress_row(progress_rows, result)
         if _found_better_candidate(result, baseline_score, strong_filters):
@@ -667,7 +679,7 @@ def _write_aggregate_results(results: List[Dict[str, Any]], strategy: str = DEFA
 
 def main(strategy: str = DEFAULT_STRATEGY) -> None:
     strategy = normalize_strategy(strategy)
-    config = apply_strategy(load_config(), strategy)
+    config = apply_strategy(load_config(strategy), strategy)
     print(f"Strategy: {STRATEGY_LABELS[strategy]} "
           f"(results in {strategy_dir('optimizer_results', strategy)}/)")
     tickers = config.get("tickers", []) or discover_tsvs_auto()

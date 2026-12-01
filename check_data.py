@@ -5,13 +5,13 @@ Usage: python check_data.py [SYMBOL ...]
 import sys
 
 from data_loader import load_candles_from_csv
-from optimize_all import _sanity_check_ticker, load_yaml_config
+from optimize_all import _sanity_check_ticker, load_yaml_config, strategy_config_path
 
 EXPECTED_STEP_MINUTES = {"15m": 15, "30m": 30, "60m": 60}
 
 
 def main(symbols):
-    tickers = load_yaml_config("tickers.yaml").get("tickers", []) or []
+    tickers = load_yaml_config(strategy_config_path()).get("tickers", []) or []
     wanted = {s.upper() for s in symbols}
     bad = 0
     print(f"{'symbol':<7}{'tf':<5}{'rows':>8}  {'first':<20}{'last':<20}{'gaps':>6}  status")

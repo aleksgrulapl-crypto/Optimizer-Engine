@@ -6,7 +6,7 @@ Core files in this repository:
 - /home/runner/work/Optimizer-Engine/Optimizer-Engine/optimizer_worker.py
 - /home/runner/work/Optimizer-Engine/Optimizer-Engine/optimize_all.py
 - /home/runner/work/Optimizer-Engine/Optimizer-Engine/presets.py
-- /home/runner/work/Optimizer-Engine/Optimizer-Engine/tickers.yaml
+- /home/runner/work/Optimizer-Engine/Optimizer-Engine/tickers_supertrend.yaml (or tickers_daybox.yaml for Day Box)
 - /home/runner/work/Optimizer-Engine/Optimizer-Engine/export_trades.py
 - /home/runner/work/Optimizer-Engine/Optimizer-Engine/compare_parity.py
 
@@ -40,7 +40,7 @@ positive net profit, profit factor >= 1.8, win rate >= 60%, at least 100 trades,
 and a low max drawdown (<= 20% by default).
 
 Candidate suitability filters and the gating summary thresholds are
-configurable via the staged_search block in tickers.yaml (filters /
+configurable via the optimization block in tickers_supertrend.yaml / tickers_daybox.yaml (filters /
 strong_filters). Candidates are ranked by score, preferring lower drawdown on
 ties. Set
 staged_search.enabled: false to fall back to the legacy
@@ -49,7 +49,7 @@ constrained/fallback/expanded phases.
 1) Install dependencies:
    python -m pip install pyyaml pandas pytz
 
-2) Parity export (single ticker, fixed params, use the same timeframe as tickers.yaml):
+2) Parity export (single ticker, fixed params, use the same timeframe as tickers_supertrend.yaml):
    python export_trades.py \
      --input data/NVDA_30m.tsv \
      --output optimizer_results/parity_nvda.csv \
@@ -62,7 +62,7 @@ constrained/fallback/expanded phases.
 3) Compare with TradingView export:
    python compare_parity.py optimizer_results/parity_nvda.csv AutoTrader_30M_NASDAQ_NVDA_YYYY-MM-DD.csv
 
-4) If parity is acceptable, set parity_ok: true in /home/runner/work/Optimizer-Engine/Optimizer-Engine/tickers.yaml
+4) If parity is acceptable, set parity_ok: true in /home/runner/work/Optimizer-Engine/Optimizer-Engine/tickers_supertrend.yaml (or tickers_daybox.yaml for Day Box)
 
 5) Run staged optimization (per ticker entry, i.e. each ticker at 15m and 30m):
    python optimize_all.py
@@ -103,9 +103,9 @@ Strategy selection (Supertrend or Day Box):
    python optimize_all.py --strategy daybox
    python optimize_single.py --symbol NVDA --strategy daybox
    Without --strategy and without a terminal (unattended runs) Supertrend is used.
-   Day Box uses the same tickers.yaml tickers/TSVs/filters, optimizes
+   Day Box reads its own tickers_daybox.yaml (separate Status values per strategy, so finishing a timeframe for Supertrend does not skip it for Day Box),, optimizes
    retestTolerancePct, rejectionTolerancePct, riskReward and slBufferPct (grid and
-   fixed Pine inputs configurable under the "daybox:" block in tickers.yaml) with
+   fixed Pine inputs configurable under the "daybox:" block in tickers_daybox.yaml) with
    backtest_daybox.py, and writes ONLY to separate folders:
    - optimizer_results/daybox/  (best_*.csv, report_*.json, best_presets.csv, progress.csv)
    - completed_runs/daybox/ and checkpoints/daybox/
@@ -115,3 +115,6 @@ Strategy selection (Supertrend or Day Box):
 
 Tests:
    python -m unittest discover -s tests -v
+
+
+Search mode: both configs use search_mode: full (exhaustive). The whole grid is walked in order from the bottom, in checkpointed windows, until a better suitable candidate is found or the grid is exhausted; restarts resume from the checkpoint. Set search_mode: randomized for the old random walk.

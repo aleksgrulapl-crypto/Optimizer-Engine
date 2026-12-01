@@ -1,0 +1,1119 @@
+# backtesting configuration
+# Workflow: data sanity -> parity check -> randomized unified grid per
+# ticker/timeframe -> robustness validation -> manual gate
+# A ticker is only treated as ready to move on once it has a suitable candidate
+# (positive net profit, PF >= 1.8, WR >= 60%, 100+ trades, low drawdown) and you approve the
+# prompt to continue to the next ticker below.
+# Set Status: Completed to skip a ticker you are happy with; use Incomplete to
+# keep it in the optimization queue. Omitted Status values default to Incomplete.
+
+tickers:
+  - symbol: AAPL
+    timeframe: 15m
+    tsv: data/AAPL_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AAPL
+    timeframe: 30m
+    tsv: data/AAPL_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AAPL
+    timeframe: 60m
+    tsv: data/AAPL_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ADBE
+    timeframe: 15m
+    tsv: data/ADBE_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ADBE
+    timeframe: 30m
+    tsv: data/ADBE_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ADBE
+    timeframe: 60m
+    tsv: data/ADBE_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMAT
+    timeframe: 15m
+    tsv: data/AMAT_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMAT
+    timeframe: 30m
+    tsv: data/AMAT_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMAT
+    timeframe: 60m
+    tsv: data/AMAT_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMD
+    timeframe: 15m
+    tsv: data/AMD_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMD
+    timeframe: 30m
+    tsv: data/AMD_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMD
+    timeframe: 60m
+    tsv: data/AMD_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMZN
+    timeframe: 15m
+    tsv: data/AMZN_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMZN
+    timeframe: 30m
+    tsv: data/AMZN_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AMZN
+    timeframe: 60m
+    tsv: data/AMZN_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AR
+    timeframe: 15m
+    tsv: data/AR_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AR
+    timeframe: 30m
+    tsv: data/AR_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AR
+    timeframe: 60m
+    tsv: data/AR_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AVGO
+    timeframe: 15m
+    tsv: data/AVGO_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AVGO
+    timeframe: 30m
+    tsv: data/AVGO_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: AVGO
+    timeframe: 60m
+    tsv: data/AVGO_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: BE
+    timeframe: 15m
+    tsv: data/BE_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: BE
+    timeframe: 30m
+    tsv: data/BE_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: BE
+    timeframe: 60m
+    tsv: data/BE_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CAN
+    timeframe: 15m
+    tsv: data/CAN_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CAN
+    timeframe: 30m
+    tsv: data/CAN_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CAN
+    timeframe: 60m
+    tsv: data/CAN_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CI
+    timeframe: 15m
+    tsv: data/CI_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CI
+    timeframe: 30m
+    tsv: data/CI_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CI
+    timeframe: 60m
+    tsv: data/CI_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CMCSA
+    timeframe: 15m
+    tsv: data/CMCSA_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CMCSA
+    timeframe: 30m
+    tsv: data/CMCSA_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CMCSA
+    timeframe: 60m
+    tsv: data/CMCSA_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CSCO
+    timeframe: 15m
+    tsv: data/CSCO_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CSCO
+    timeframe: 30m
+    tsv: data/CSCO_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CSCO
+    timeframe: 60m
+    tsv: data/CSCO_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CTSH
+    timeframe: 15m
+    tsv: data/CTSH_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CTSH
+    timeframe: 30m
+    tsv: data/CTSH_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: CTSH
+    timeframe: 60m
+    tsv: data/CTSH_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: DIS
+    timeframe: 15m
+    tsv: data/DIS_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: DIS
+    timeframe: 30m
+    tsv: data/DIS_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: DIS
+    timeframe: 60m
+    tsv: data/DIS_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: GEHC
+    timeframe: 15m
+    tsv: data/GEHC_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: GEHC
+    timeframe: 30m
+    tsv: data/GEHC_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: GEHC
+    timeframe: 60m
+    tsv: data/GEHC_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: GOOG
+    timeframe: 15m
+    tsv: data/GOOG_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: GOOG
+    timeframe: 30m
+    tsv: data/GOOG_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: GOOG
+    timeframe: 60m
+    tsv: data/GOOG_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: INTC
+    timeframe: 15m
+    tsv: data/INTC_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: INTC
+    timeframe: 30m
+    tsv: data/INTC_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: INTC
+    timeframe: 60m
+    tsv: data/INTC_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: INTU
+    timeframe: 15m
+    tsv: data/INTU_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: INTU
+    timeframe: 30m
+    tsv: data/INTU_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: INTU
+    timeframe: 60m
+    tsv: data/INTU_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ISRG
+    timeframe: 15m
+    tsv: data/ISRG_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ISRG
+    timeframe: 30m
+    tsv: data/ISRG_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ISRG
+    timeframe: 60m
+    tsv: data/ISRG_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LITE
+    timeframe: 15m
+    tsv: data/LITE_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LITE
+    timeframe: 30m
+    tsv: data/LITE_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LITE
+    timeframe: 60m
+    tsv: data/LITE_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LLY
+    timeframe: 15m
+    tsv: data/LLY_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LLY
+    timeframe: 30m
+    tsv: data/LLY_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LLY
+    timeframe: 60m
+    tsv: data/LLY_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LRCX
+    timeframe: 15m
+    tsv: data/LRCX_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LRCX
+    timeframe: 30m
+    tsv: data/LRCX_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LRCX
+    timeframe: 60m
+    tsv: data/LRCX_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LULU
+    timeframe: 15m
+    tsv: data/LULU_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LULU
+    timeframe: 30m
+    tsv: data/LULU_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: LULU
+    timeframe: 60m
+    tsv: data/LULU_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: META
+    timeframe: 15m
+    tsv: data/META_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: META
+    timeframe: 30m
+    tsv: data/META_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: META
+    timeframe: 60m
+    tsv: data/META_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MRVL
+    timeframe: 15m
+    tsv: data/MRVL_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MRVL
+    timeframe: 30m
+    tsv: data/MRVL_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MRVL
+    timeframe: 60m
+    tsv: data/MRVL_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MSFT
+    timeframe: 15m
+    tsv: data/MSFT_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MSFT
+    timeframe: 30m
+    tsv: data/MSFT_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MSFT
+    timeframe: 60m
+    tsv: data/MSFT_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MU
+    timeframe: 15m
+    tsv: data/MU_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MU
+    timeframe: 30m
+    tsv: data/MU_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: MU
+    timeframe: 60m
+    tsv: data/MU_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NBIS
+    timeframe: 15m
+    tsv: data/NBIS_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NBIS
+    timeframe: 30m
+    tsv: data/NBIS_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NBIS
+    timeframe: 60m
+    tsv: data/NBIS_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NFLX
+    timeframe: 15m
+    tsv: data/NFLX_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NFLX
+    timeframe: 30m
+    tsv: data/NFLX_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NFLX
+    timeframe: 60m
+    tsv: data/NFLX_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NKE
+    timeframe: 15m
+    tsv: data/NKE_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NKE
+    timeframe: 30m
+    tsv: data/NKE_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NKE
+    timeframe: 60m
+    tsv: data/NKE_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NVDA
+    timeframe: 15m
+    tsv: data/NVDA_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NVDA
+    timeframe: 30m
+    tsv: data/NVDA_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: NVDA
+    timeframe: 60m
+    tsv: data/NVDA_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ORCL
+    timeframe: 15m
+    tsv: data/ORCL_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ORCL
+    timeframe: 30m
+    tsv: data/ORCL_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ORCL
+    timeframe: 60m
+    tsv: data/ORCL_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PLTR
+    timeframe: 15m
+    tsv: data/PLTR_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PLTR
+    timeframe: 30m
+    tsv: data/PLTR_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PLTR
+    timeframe: 60m
+    tsv: data/PLTR_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PLUG
+    timeframe: 15m
+    tsv: data/PLUG_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PLUG
+    timeframe: 30m
+    tsv: data/PLUG_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PLUG
+    timeframe: 60m
+    tsv: data/PLUG_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PYPL
+    timeframe: 15m
+    tsv: data/PYPL_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PYPL
+    timeframe: 30m
+    tsv: data/PYPL_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: PYPL
+    timeframe: 60m
+    tsv: data/PYPL_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: QBTS
+    timeframe: 15m
+    tsv: data/QBTS_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: QBTS
+    timeframe: 30m
+    tsv: data/QBTS_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: QBTS
+    timeframe: 60m
+    tsv: data/QBTS_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: REGN
+    timeframe: 15m
+    tsv: data/REGN_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: REGN
+    timeframe: 30m
+    tsv: data/REGN_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: REGN
+    timeframe: 60m
+    tsv: data/REGN_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: RKLB
+    timeframe: 15m
+    tsv: data/RKLB_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: RKLB
+    timeframe: 30m
+    tsv: data/RKLB_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: RKLB
+    timeframe: 60m
+    tsv: data/RKLB_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ROP
+    timeframe: 15m
+    tsv: data/ROP_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ROP
+    timeframe: 30m
+    tsv: data/ROP_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ROP
+    timeframe: 60m
+    tsv: data/ROP_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SCHW
+    timeframe: 15m
+    tsv: data/SCHW_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SCHW
+    timeframe: 30m
+    tsv: data/SCHW_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SCHW
+    timeframe: 60m
+    tsv: data/SCHW_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SPCX
+    timeframe: 15m
+    tsv: data/SPCX_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SPCX
+    timeframe: 30m
+    tsv: data/SPCX_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SPCX
+    timeframe: 60m
+    tsv: data/SPCX_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SPGI
+    timeframe: 15m
+    tsv: data/SPGI_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SPGI
+    timeframe: 30m
+    tsv: data/SPGI_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: SPGI
+    timeframe: 60m
+    tsv: data/SPGI_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: STX
+    timeframe: 15m
+    tsv: data/STX_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: STX
+    timeframe: 30m
+    tsv: data/STX_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: STX
+    timeframe: 60m
+    tsv: data/STX_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: TSLA
+    timeframe: 15m
+    tsv: data/TSLA_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: TSLA
+    timeframe: 30m
+    tsv: data/TSLA_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: TSLA
+    timeframe: 60m
+    tsv: data/TSLA_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: UNH
+    timeframe: 15m
+    tsv: data/UNH_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: UNH
+    timeframe: 30m
+    tsv: data/UNH_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: UNH
+    timeframe: 60m
+    tsv: data/UNH_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: WDC
+    timeframe: 15m
+    tsv: data/WDC_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: WDC
+    timeframe: 30m
+    tsv: data/WDC_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: WDC
+    timeframe: 60m
+    tsv: data/WDC_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: WMT
+    timeframe: 15m
+    tsv: data/WMT_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: WMT
+    timeframe: 30m
+    tsv: data/WMT_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: WMT
+    timeframe: 60m
+    tsv: data/WMT_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ZTS
+    timeframe: 15m
+    tsv: data/ZTS_15m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ZTS
+    timeframe: 30m
+    tsv: data/ZTS_30m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+  - symbol: ZTS
+    timeframe: 60m
+    tsv: data/ZTS_60m.tsv
+    tv_export: null
+    parity_ok: true
+    Status: Incomplete
+
+execution:
+  intrabar_path: ohlc
+  slippage: 0.0
+  commission_pct: 0.0
+  position_size: 1.0
+  pyramiding: 1
+
+# parity gate: optimization is skipped for tickers without parity_ok=true
+parity:
+  require_tv_export: false
+  require_parity_ok: true
+
+# One complete grid. The worker traverses all 565,606,314 combinations in a
+# deterministic randomized order without loading them into memory. Completed
+# combinations and the traversal position are persisted, so restarts continue
+# through unevaluated combinations.
+grid:
+  stMultiplier:
+    start: 2.0
+    stop: 10.0
+    step: 0.1
+  stPeriod:
+    start: 5
+    stop: 18
+    step: 1
+  atrSLmult:
+    start: 1.0
+    stop: 3.0
+    step: 0.1
+  atrTPmult:
+    start: 1.2
+    stop: 5.0
+    step: 0.1
+  emaLen:
+    start: 20
+    stop: 300
+    step: 10
+  maxEntryCandleATR:
+    start: 1.0
+    stop: 3.0
+    step: 0.1
+
+random_seed: 42
+
+top_k_per_ticker: 10
+# One cycle spends up to one hour on each timeframe entry.
+time_budget_seconds_per_ticker: 3600
+
+# A candidate is suitable when it passes all filters. Candidates are scored
+# from 0 to 100, with lower drawdown preferred when scores tie.
+optimization:
+  # randomized = checkpointed, resumable random-order walk (spreads samples across the 566M-point grid);
+  # full = whole grid in lexicographic order (only the last parameters vary in early windows)
+  search_mode: full
+  filters:
+    min_win_rate: 0.60        # at least 60% win rate
+    min_profit_factor: 1.8    # profit factor of at least 1.8
+    min_net_profit: 0.0       # strictly positive net profit
+    min_trades: 100
+    max_drawdown_pct: 0.20    # low max drawdown (<= 20%)
+  # strong-candidate bar used by the interactive gating summary
+  strong_filters:
+    min_win_rate: 0.60            # at least 60% win rate
+    min_profit_factor: 1.8        # profit factor of at least 1.8
+    min_net_profit: 0.0           # strictly positive net profit
+    min_trades: 100
+    max_drawdown_pct: 0.20        # low max drawdown (<= 20%)
+  workers: 2                        # tickers optimized in parallel (raise to 3 if RAM allows)
+  progress_every: 100000             # print a progress line every N grid positions
+  timeframe_time_budget_seconds: 3600 # max time per ticker/timeframe (3 timeframes = up to 3h per ticker)
+  rounds_per_timeframe: 1           # a new best suitable candidate moves on immediately
+
+# optional post-optimization stability check on top candidates
+robustness:
+  enabled: true
+  segments: 3
+  evaluate_top_n: 10
+  reject_if_any_segment_pf_below: 1.2
+  reject_if_any_segment_net_profit_below_or_equal: 0.0
+
+# Day Box strategy (optimize_all.py --strategy daybox). Uses the same tickers,
+# TSV data and filters as above; results go to optimizer_results/daybox/,
+# completed_runs/daybox/ and checkpoints/daybox/. Everything below is optional.
+daybox:
+  grid:                       # percent of price, except riskReward (multiple of risk)
+    retestTolerancePct:      {start: 0.02, stop: 2.00, step: 0.02}
+    rejectionTolerancePct:   {start: 0.02, stop: 2.00, step: 0.02}
+    riskReward:              {start: 1.0, stop: 4.0, step: 0.1}
+    slBufferPct:             {start: 0.02, stop: 2.00, step: 0.02}
+    enableBreakouts:         [true, false]   # optimized alongside the numeric params
+    enableRejections:        [true, false]
+  execution:
+    intrabar_path: tv         # tv = TradingView rule; ohlc / olhc also accepted
+  params:                     # fixed Pine inputs (not optimized)
+    dayTimezone: America/New_York   # timezone used to split days (exchange time)
+    utcOffset: 0
+    enableLongs: true
+    enableShorts: true
+    requireBreakoutClose: true
+    requireCloseInside: true
+    mintick: 0.01
