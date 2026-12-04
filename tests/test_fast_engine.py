@@ -68,6 +68,19 @@ class FastEngineParityTests(unittest.TestCase):
                       "allow_same_bar_exit_entry": same_bar, "position_size": 2.0, "slippage": 0.02}
             self.assert_same(candles, params)
 
+    def test_next_open_fast_matches_reference(self):
+        candles = make_candles(2000, seed=5)
+        total = 0
+        for mult, sl, tp in itertools.product((1.5, 2.5), (1.0, 2.5), (1.2, 2.2)):
+            params = {"ticker": "X", "timeframe": "15m", "stMultiplier": mult, "stPeriod": 6,
+                      "atrSLmult": sl, "atrTPmult": tp, "emaLen": 30, "fill_model": "next_open",
+                      "tick_size": 0.01, "slippage": 0.01, "commission_pct": 0.001}
+            trades = self.assert_same(candles, params)
+            total += len(trades)
+            for t in trades:
+                self.assertGreaterEqual(t["exit_bar_index"], t["entry_bar_index"])
+        self.assertGreater(total, 50)
+
     def test_lean_skips_indicators(self):
         candles = make_candles(200)
         result = fast.run_backtest_lean(candles, {"ticker": "X", "timeframe": "15m"})

@@ -615,6 +615,9 @@ def optimize_ticker(cfg: Dict[str, Any],
     commission_pct = float(execution.get("commission_pct", 0.0))
     position_size = float(execution.get("position_size", 1.0))
     pyramiding = int(execution.get("pyramiding", 1))
+    session = execution.get("session", "24h")
+    fill_model = str(execution.get("fill_model", "close"))
+    tick_size = float(execution.get("tick_size", 0.0))
 
     # Pre-count total combinations for progress display
     grid_expanded: Dict[str, List[Any]] = {k: _expand_spec(v) for k, v in grid.items()}
@@ -685,6 +688,14 @@ def optimize_ticker(cfg: Dict[str, Any],
                 "commission_pct": commission_pct,
                 "pyramiding": pyramiding,
             })
+            # Only set when restricted, so 24h runs keep their existing checkpoint keys.
+            if str(session or "").strip().lower() not in ("", "24h", "all", "full"):
+                run_params["session"] = session
+                run_params["sessionTimezone"] = execution.get("session_timezone", "America/New_York")
+
+            if fill_model != "close":
+                run_params["fill_model"] = fill_model
+                run_params["tick_size"] = tick_size
 
             key = _param_key(run_params)
 
