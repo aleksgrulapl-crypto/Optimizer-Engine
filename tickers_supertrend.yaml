@@ -10,168 +10,168 @@
 tickers:
   - symbol: AAPL
     timeframe: 15m
-    tsv: "data/BATS_AAPL, 15_4bfe3.csv"
+    tsv: "data/BATS_AAPL, 15_82ed0.csv"
     tv_export: "AutoTrader_15M_(Parametric)_NASDAQ_AAPL_2026-12-04_ac471.csv"
     parity_ok: true
     Status: Incomplete
 
   - symbol: AAPL
     timeframe: 30m
-    tsv: data/AAPL_30m.tsv
+    tsv: "data/BATS_AAPL, 30_006b6.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AAPL
     timeframe: 60m
-    tsv: data/AAPL_60m.tsv
+    tsv: "data/BATS_AAPL, 60_092cc.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ADBE
     timeframe: 15m
-    tsv: data/ADBE_15m.tsv
+    tsv: "data/BATS_ADBE, 15_f0453.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ADBE
     timeframe: 30m
-    tsv: data/ADBE_30m.tsv
+    tsv: "data/BATS_ADBE, 30_1446e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ADBE
     timeframe: 60m
-    tsv: data/ADBE_60m.tsv
+    tsv: "data/BATS_ADBE, 60_6258b.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMAT
     timeframe: 15m
-    tsv: data/AMAT_15m.tsv
+    tsv: "data/BATS_AMAT, 15_2fda7.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMAT
     timeframe: 30m
-    tsv: data/AMAT_30m.tsv
+    tsv: "data/BATS_AMAT, 30_57a98.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMAT
     timeframe: 60m
-    tsv: data/AMAT_60m.tsv
+    tsv: "data/BATS_AMAT, 60_e3218.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMD
     timeframe: 15m
-    tsv: data/AMD_15m.tsv
+    tsv: "data/BATS_AMD, 15_732d8.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMD
     timeframe: 30m
-    tsv: data/AMD_30m.tsv
+    tsv: "data/BATS_AMD, 30_bf964.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMD
     timeframe: 60m
-    tsv: data/AMD_60m.tsv
+    tsv: "data/BATS_AMD, 60_b279e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMZN
     timeframe: 15m
-    tsv: data/AMZN_15m.tsv
+    tsv: "data/BATS_AMZN, 15_e0d0b.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMZN
     timeframe: 30m
-    tsv: data/AMZN_30m.tsv
+    tsv: "data/BATS_AMZN, 30_78930.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AMZN
     timeframe: 60m
-    tsv: data/AMZN_60m.tsv
+    tsv: "data/BATS_AMZN, 60_5c276.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AR
     timeframe: 15m
-    tsv: data/AR_15m.tsv
+    tsv: "data/BATS_AR, 15_23959.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AR
     timeframe: 30m
-    tsv: data/AR_30m.tsv
+    tsv: "data/BATS_AR, 30_ca926.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AR
     timeframe: 60m
-    tsv: data/AR_60m.tsv
+    tsv: "data/BATS_AR, 60_57c35.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AVGO
     timeframe: 15m
-    tsv: data/AVGO_15m.tsv
+    tsv: "data/BATS_AVGO, 15_29152.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AVGO
     timeframe: 30m
-    tsv: data/AVGO_30m.tsv
+    tsv: "data/BATS_AVGO, 30_8a627.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: AVGO
     timeframe: 60m
-    tsv: data/AVGO_60m.tsv
+    tsv: "data/BATS_AVGO, 60_53514.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: BE
     timeframe: 15m
-    tsv: data/BE_15m.tsv
+    tsv: "data/BATS_BE, 15_7a788.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: BE
     timeframe: 30m
-    tsv: data/BE_30m.tsv
+    tsv: "data/BATS_BE, 30_d2041.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: BE
     timeframe: 60m
-    tsv: data/BE_60m.tsv
+    tsv: "data/BATS_BE, 60_4acd7.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
@@ -199,504 +199,504 @@ tickers:
 
   - symbol: CI
     timeframe: 15m
-    tsv: data/CI_15m.tsv
+    tsv: "data/BATS_CI, 15_54e33.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CI
     timeframe: 30m
-    tsv: data/CI_30m.tsv
+    tsv: "data/BATS_CI, 30_7e985.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CI
     timeframe: 60m
-    tsv: data/CI_60m.tsv
+    tsv: "data/BATS_CI, 60_261ef.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CMCSA
     timeframe: 15m
-    tsv: data/CMCSA_15m.tsv
+    tsv: "data/BATS_CMCSA, 15_64fad.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CMCSA
     timeframe: 30m
-    tsv: data/CMCSA_30m.tsv
+    tsv: "data/BATS_CMCSA, 30_78cc0.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CMCSA
     timeframe: 60m
-    tsv: data/CMCSA_60m.tsv
+    tsv: "data/BATS_CMCSA, 60_4a8bd.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CSCO
     timeframe: 15m
-    tsv: data/CSCO_15m.tsv
+    tsv: "data/BATS_CSCO, 15_5375d.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CSCO
     timeframe: 30m
-    tsv: data/CSCO_30m.tsv
+    tsv: "data/BATS_CSCO, 30_c3898.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CSCO
     timeframe: 60m
-    tsv: data/CSCO_60m.tsv
+    tsv: "data/BATS_CSCO, 60_f103c.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CTSH
     timeframe: 15m
-    tsv: data/CTSH_15m.tsv
+    tsv: "data/BATS_CTSH, 15_fef7e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CTSH
     timeframe: 30m
-    tsv: data/CTSH_30m.tsv
+    tsv: "data/BATS_CTSH, 30_3d025.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: CTSH
     timeframe: 60m
-    tsv: data/CTSH_60m.tsv
+    tsv: "data/BATS_CTSH, 60_e06e0.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: DIS
     timeframe: 15m
-    tsv: data/DIS_15m.tsv
+    tsv: "data/BATS_DIS, 15_781b4.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: DIS
     timeframe: 30m
-    tsv: data/DIS_30m.tsv
+    tsv: "data/BATS_DIS, 30_293a8.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: DIS
     timeframe: 60m
-    tsv: data/DIS_60m.tsv
+    tsv: "data/BATS_DIS, 60_6c930.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: GEHC
     timeframe: 15m
-    tsv: data/GEHC_15m.tsv
+    tsv: "data/BATS_GEHC, 15_1a03c.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: GEHC
     timeframe: 30m
-    tsv: data/GEHC_30m.tsv
+    tsv: "data/BATS_GEHC, 30_9d726.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: GEHC
     timeframe: 60m
-    tsv: data/GEHC_60m.tsv
+    tsv: "data/BATS_GEHC, 60_219d5.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: GOOG
     timeframe: 15m
-    tsv: data/GOOG_15m.tsv
+    tsv: "data/BATS_GOOG, 15_9a90a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: GOOG
     timeframe: 30m
-    tsv: data/GOOG_30m.tsv
+    tsv: "data/BATS_GOOG, 30_e593f.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: GOOG
     timeframe: 60m
-    tsv: data/GOOG_60m.tsv
+    tsv: "data/BATS_GOOG, 60_49e1f.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: INTC
     timeframe: 15m
-    tsv: data/INTC_15m.tsv
+    tsv: "data/BATS_INTC, 15_3058f.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: INTC
     timeframe: 30m
-    tsv: data/INTC_30m.tsv
+    tsv: "data/BATS_INTC, 30_d220f.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: INTC
     timeframe: 60m
-    tsv: data/INTC_60m.tsv
+    tsv: "data/BATS_INTC, 60_73ff4.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: INTU
     timeframe: 15m
-    tsv: data/INTU_15m.tsv
+    tsv: "data/BATS_INTU, 15_bee40.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: INTU
     timeframe: 30m
-    tsv: data/INTU_30m.tsv
+    tsv: "data/BATS_INTU, 30_85d48.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: INTU
     timeframe: 60m
-    tsv: data/INTU_60m.tsv
+    tsv: "data/BATS_INTU, 60_d7ac3.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ISRG
     timeframe: 15m
-    tsv: data/ISRG_15m.tsv
+    tsv: "data/BATS_ISRG, 15_24c75.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ISRG
     timeframe: 30m
-    tsv: data/ISRG_30m.tsv
+    tsv: "data/BATS_ISRG, 30_81725.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ISRG
     timeframe: 60m
-    tsv: data/ISRG_60m.tsv
+    tsv: "data/BATS_ISRG, 60_54138.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LITE
     timeframe: 15m
-    tsv: data/LITE_15m.tsv
+    tsv: "data/BATS_LITE, 15_82649.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LITE
     timeframe: 30m
-    tsv: data/LITE_30m.tsv
+    tsv: "data/BATS_LITE, 30_3bca7.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LITE
     timeframe: 60m
-    tsv: data/LITE_60m.tsv
+    tsv: "data/BATS_LITE, 60_f8199.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LLY
     timeframe: 15m
-    tsv: data/LLY_15m.tsv
+    tsv: "data/BATS_LLY, 15_c5ba5.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LLY
     timeframe: 30m
-    tsv: data/LLY_30m.tsv
+    tsv: "data/BATS_LLY, 30_ec85e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LLY
     timeframe: 60m
-    tsv: data/LLY_60m.tsv
+    tsv: "data/BATS_LLY, 60_5207a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LRCX
     timeframe: 15m
-    tsv: data/LRCX_15m.tsv
+    tsv: "data/BATS_LRCX, 15_ade06.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LRCX
     timeframe: 30m
-    tsv: data/LRCX_30m.tsv
+    tsv: "data/BATS_LRCX, 30_b0111.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LRCX
     timeframe: 60m
-    tsv: data/LRCX_60m.tsv
+    tsv: "data/BATS_LRCX, 60_60846.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LULU
     timeframe: 15m
-    tsv: data/LULU_15m.tsv
+    tsv: "data/BATS_LULU, 15_20f4b.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LULU
     timeframe: 30m
-    tsv: data/LULU_30m.tsv
+    tsv: "data/BATS_LULU, 30_db093.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: LULU
     timeframe: 60m
-    tsv: data/LULU_60m.tsv
+    tsv: "data/BATS_LULU, 60_873f5.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: META
     timeframe: 15m
-    tsv: data/META_15m.tsv
+    tsv: "data/BATS_META, 15_bf4aa.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: META
     timeframe: 30m
-    tsv: data/META_30m.tsv
+    tsv: "data/BATS_META, 30_5c627.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: META
     timeframe: 60m
-    tsv: data/META_60m.tsv
+    tsv: "data/BATS_META, 60_cfe81.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MRVL
     timeframe: 15m
-    tsv: data/MRVL_15m.tsv
+    tsv: "data/BATS_MRVL, 15_03837.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MRVL
     timeframe: 30m
-    tsv: data/MRVL_30m.tsv
+    tsv: "data/BATS_MRVL, 30_aff53.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MRVL
     timeframe: 60m
-    tsv: data/MRVL_60m.tsv
+    tsv: "data/BATS_MRVL, 60_d580a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MSFT
     timeframe: 15m
-    tsv: data/MSFT_15m.tsv
+    tsv: "data/BATS_MSFT, 15_28309.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MSFT
     timeframe: 30m
-    tsv: data/MSFT_30m.tsv
+    tsv: "data/BATS_MSFT, 30_d8bb4.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MSFT
     timeframe: 60m
-    tsv: data/MSFT_60m.tsv
+    tsv: "data/BATS_MSFT, 60_0cbdf.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MU
     timeframe: 15m
-    tsv: data/MU_15m.tsv
+    tsv: "data/BATS_MU, 15_91f7e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MU
     timeframe: 30m
-    tsv: data/MU_30m.tsv
+    tsv: "data/BATS_MU, 30_a196a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: MU
     timeframe: 60m
-    tsv: data/MU_60m.tsv
+    tsv: "data/BATS_MU, 60_2cc79.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NBIS
     timeframe: 15m
-    tsv: data/NBIS_15m.tsv
+    tsv: "data/BATS_NBIS, 15_0f06c.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NBIS
     timeframe: 30m
-    tsv: data/NBIS_30m.tsv
+    tsv: "data/BATS_NBIS, 30_c69d6.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NBIS
     timeframe: 60m
-    tsv: data/NBIS_60m.tsv
+    tsv: "data/BATS_NBIS, 60_8eee8.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NFLX
     timeframe: 15m
-    tsv: data/NFLX_15m.tsv
+    tsv: "data/BATS_NFLX, 15_8e943.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NFLX
     timeframe: 30m
-    tsv: data/NFLX_30m.tsv
+    tsv: "data/BATS_NFLX, 30_33a32.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NFLX
     timeframe: 60m
-    tsv: data/NFLX_60m.tsv
+    tsv: "data/BATS_NFLX, 60_79d89.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NKE
     timeframe: 15m
-    tsv: data/NKE_15m.tsv
+    tsv: "data/BATS_NKE, 15_2941e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NKE
     timeframe: 30m
-    tsv: data/NKE_30m.tsv
+    tsv: "data/BATS_NKE, 30_b8281.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NKE
     timeframe: 60m
-    tsv: data/NKE_60m.tsv
+    tsv: "data/BATS_NKE, 60_efadc.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NVDA
     timeframe: 15m
-    tsv: data/NVDA_15m.tsv
+    tsv: "data/BATS_NVDA, 15_a439a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NVDA
     timeframe: 30m
-    tsv: data/NVDA_30m.tsv
+    tsv: "data/BATS_NVDA, 30_512c0.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: NVDA
     timeframe: 60m
-    tsv: data/NVDA_60m.tsv
+    tsv: "data/BATS_NVDA, 60_b0218.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ORCL
     timeframe: 15m
-    tsv: data/ORCL_15m.tsv
+    tsv: "data/BATS_ORCL, 15_5df9c.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ORCL
     timeframe: 30m
-    tsv: data/ORCL_30m.tsv
+    tsv: "data/BATS_ORCL, 30_148e1.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ORCL
     timeframe: 60m
-    tsv: data/ORCL_60m.tsv
+    tsv: "data/BATS_ORCL, 60_30e8b.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: PLTR
     timeframe: 15m
-    tsv: data/PLTR_15m.tsv
+    tsv: "data/BATS_PLTR, 15_85d01.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: PLTR
     timeframe: 30m
-    tsv: data/PLTR_30m.tsv
+    tsv: "data/BATS_PLTR, 30_95d2a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: PLTR
     timeframe: 60m
-    tsv: data/PLTR_60m.tsv
+    tsv: "data/BATS_PLTR, 60_2d380.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
@@ -724,294 +724,294 @@ tickers:
 
   - symbol: PYPL
     timeframe: 15m
-    tsv: data/PYPL_15m.tsv
+    tsv: "data/BATS_PYPL, 15_bc1dd.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: PYPL
     timeframe: 30m
-    tsv: data/PYPL_30m.tsv
+    tsv: "data/BATS_PYPL, 30_d9fc2.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: PYPL
     timeframe: 60m
-    tsv: data/PYPL_60m.tsv
+    tsv: "data/BATS_PYPL, 60_c0b87.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: QBTS
     timeframe: 15m
-    tsv: data/QBTS_15m.tsv
+    tsv: "data/BATS_QBTS, 15_971d6.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: QBTS
     timeframe: 30m
-    tsv: data/QBTS_30m.tsv
+    tsv: "data/BATS_QBTS, 30_afd70.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: QBTS
     timeframe: 60m
-    tsv: data/QBTS_60m.tsv
+    tsv: "data/BATS_QBTS, 60_cc653.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: REGN
     timeframe: 15m
-    tsv: data/REGN_15m.tsv
+    tsv: "data/BATS_REGN, 15_83972.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: REGN
     timeframe: 30m
-    tsv: data/REGN_30m.tsv
+    tsv: "data/BATS_REGN, 30_d827c.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: REGN
     timeframe: 60m
-    tsv: data/REGN_60m.tsv
+    tsv: "data/BATS_REGN, 60_87e9e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: RKLB
     timeframe: 15m
-    tsv: data/RKLB_15m.tsv
+    tsv: "data/BATS_RKLB, 15_c27c5.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: RKLB
     timeframe: 30m
-    tsv: data/RKLB_30m.tsv
+    tsv: "data/BATS_RKLB, 30_acaed.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: RKLB
     timeframe: 60m
-    tsv: data/RKLB_60m.tsv
+    tsv: "data/BATS_RKLB, 60_3101e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ROP
     timeframe: 15m
-    tsv: data/ROP_15m.tsv
+    tsv: "data/BATS_ROP, 15_9cb0c.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ROP
     timeframe: 30m
-    tsv: data/ROP_30m.tsv
+    tsv: "data/BATS_ROP, 30_850fc.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ROP
     timeframe: 60m
-    tsv: data/ROP_60m.tsv
+    tsv: "data/BATS_ROP, 60_59c27.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SCHW
     timeframe: 15m
-    tsv: data/SCHW_15m.tsv
+    tsv: "data/BATS_SCHW, 15_41711.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SCHW
     timeframe: 30m
-    tsv: data/SCHW_30m.tsv
+    tsv: "data/BATS_SCHW, 30_ab9bc.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SCHW
     timeframe: 60m
-    tsv: data/SCHW_60m.tsv
+    tsv: "data/BATS_SCHW, 60_9a8af.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SPCX
     timeframe: 15m
-    tsv: data/SPCX_15m.tsv
+    tsv: "data/BATS_SPCX, 15_f6175.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SPCX
     timeframe: 30m
-    tsv: data/SPCX_30m.tsv
+    tsv: "data/BATS_SPCX, 30_0d1f6.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SPCX
     timeframe: 60m
-    tsv: data/SPCX_60m.tsv
+    tsv: "data/BATS_SPCX, 60_2af57.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SPGI
     timeframe: 15m
-    tsv: data/SPGI_15m.tsv
+    tsv: "data/BATS_SPGI, 15_9997b.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SPGI
     timeframe: 30m
-    tsv: data/SPGI_30m.tsv
+    tsv: "data/BATS_SPGI, 30_7a7ad.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: SPGI
     timeframe: 60m
-    tsv: data/SPGI_60m.tsv
+    tsv: "data/BATS_SPGI, 60_ed383.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: STX
     timeframe: 15m
-    tsv: data/STX_15m.tsv
+    tsv: "data/BATS_STX, 15_e6b7d.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: STX
     timeframe: 30m
-    tsv: data/STX_30m.tsv
+    tsv: "data/BATS_STX, 30_f430a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: STX
     timeframe: 60m
-    tsv: data/STX_60m.tsv
+    tsv: "data/BATS_STX, 60_91a08.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: TSLA
     timeframe: 15m
-    tsv: data/TSLA_15m.tsv
+    tsv: "data/BATS_TSLA, 15_84f0e.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: TSLA
     timeframe: 30m
-    tsv: data/TSLA_30m.tsv
+    tsv: "data/BATS_TSLA, 30_016b8.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: TSLA
     timeframe: 60m
-    tsv: data/TSLA_60m.tsv
+    tsv: "data/BATS_TSLA, 60_524c9.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: UNH
     timeframe: 15m
-    tsv: data/UNH_15m.tsv
+    tsv: "data/BATS_UNH, 15_3a98a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: UNH
     timeframe: 30m
-    tsv: data/UNH_30m.tsv
+    tsv: "data/BATS_UNH, 30_14d6b.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: UNH
     timeframe: 60m
-    tsv: data/UNH_60m.tsv
+    tsv: "data/BATS_UNH, 60_8fa64.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: WDC
     timeframe: 15m
-    tsv: data/WDC_15m.tsv
+    tsv: "data/BATS_WDC, 15_ef6ea.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: WDC
     timeframe: 30m
-    tsv: data/WDC_30m.tsv
+    tsv: "data/BATS_WDC, 30_68226.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: WDC
     timeframe: 60m
-    tsv: data/WDC_60m.tsv
+    tsv: "data/BATS_WDC, 60_e8000.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: WMT
     timeframe: 15m
-    tsv: data/WMT_15m.tsv
+    tsv: "data/BATS_WMT, 15_700f5.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: WMT
     timeframe: 30m
-    tsv: data/WMT_30m.tsv
+    tsv: "data/BATS_WMT, 30_ef65c.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: WMT
     timeframe: 60m
-    tsv: data/WMT_60m.tsv
+    tsv: "data/BATS_WMT, 60_5c44c.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ZTS
     timeframe: 15m
-    tsv: data/ZTS_15m.tsv
+    tsv: "data/BATS_ZTS, 15_ba939.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ZTS
     timeframe: 30m
-    tsv: data/ZTS_30m.tsv
+    tsv: "data/BATS_ZTS, 30_ccd94.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
 
   - symbol: ZTS
     timeframe: 60m
-    tsv: data/ZTS_60m.tsv
+    tsv: "data/BATS_ZTS, 60_3a27a.csv"
     tv_export: null
     parity_ok: true
     Status: Incomplete
