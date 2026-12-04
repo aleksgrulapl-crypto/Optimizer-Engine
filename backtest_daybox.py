@@ -24,6 +24,7 @@ import pandas as pd
 from numba import njit
 
 from backtest_fast import _REASONS, _record
+from session import DEFAULT_TIMEZONE, tradeable_mask
 
 DAYBOX_DEFAULTS: Dict[str, Any] = {
     "retestTolerancePct": 0.10,
@@ -76,7 +77,7 @@ def _simulate(open_, high, low, close, day_id,
               retest_pct, reject_pct, rr, sl_buf_pct,
               en_breakouts, en_rejections, en_longs, en_shorts,
               req_bo_close, req_close_inside, mintick,
-              slippage, commission_pct, position_size, path):
+              slippage, commission_pct, position_size, path, tradeable):
     n = len(close)
     tr_side = np.empty(n + 1, dtype=np.int8)
     tr_entry_bar = np.empty(n + 1, dtype=np.int64)
@@ -113,7 +114,7 @@ def _simulate(open_, high, low, close, day_id,
         c = close[i]
 
         # Broker emulator: exits resolve before the script runs on this bar.
-        if pos != 0:
+        if pos != 0 and tradeable[i]:
             reason, level = _exit_check(pos == 1, stop, target, o, h, l, path)
             if reason != 0:
                 fill = level - slippage if pos == 1 else level + slippage
@@ -172,7 +173,7 @@ def _simulate(open_, high, low, close, day_id,
         rejection_long = en_rejections and en_longs and long_touched and long_closed
         rejection_short = en_rejections and en_shorts and short_touched and short_closed
 
-        if pos != 0:
+        if pos != 0 or not tradeable[i]:
             continue
 
         long_sig = breakout_long or rejection_long
@@ -229,6 +230,13 @@ class _DayBoxArrays:
         self.low = np.array([float(c["low"]) for c in candles])
         self.close = np.array([float(c["close"]) for c in candles])
         self._days: Dict[Any, np.ndarray] = {}
+        self._tradeable: Dict[Any, np.ndarray] = {}
+
+    def tradeable(self, spec: Any, timezone: str) -> np.ndarray:
+        key = (spec, timezone)
+        if key not in self._tradeable:
+            self._tradeable[key] = tradeable_mask(self.times, spec, timezone)
+        return self._tradeable[key]
 
     def day_ids(self, timezone: str, utc_offset: int) -> np.ndarray:
         key = (timezone, utc_offset)
@@ -283,6 +291,7 @@ def run_backtest(candles: List[Dict[str, Any]], params: Dict[str, Any],
         float(params.get("mintick", 0.01)),
         float(params.get("slippage", 0.0)), float(params.get("commission_pct", 0.0)),
         float(params.get("position_size", params.get("contracts", 1.0))), path,
+        data.tradeable(params.get("session"), str(params.get("sessionTimezone", DEFAULT_TIMEZONE))),
     )
 
     times = data.times

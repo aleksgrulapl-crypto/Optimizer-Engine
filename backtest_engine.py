@@ -18,6 +18,7 @@ Key improvements and guarantees:
 from dataclasses import dataclass
 from typing import List, Dict, Any, Optional, Tuple
 from presets import get_presets
+from session import DEFAULT_TIMEZONE, tradeable_mask
 import math
 import copy
 
@@ -293,7 +294,9 @@ def run_backtest(candles: List[Dict[str, Any]], params: Dict[str, Any]) -> Dict[
       maxEntryCandleATR (reject entries whose candle body >= this * previous ATR),
       slippage (price units), commission_pct (fraction), position_size (contracts),
       leverage (margin), pyramiding (int), intrabar_path ("ohlc" or "olhc"),
-      allow_same_bar_exit_entry (bool) - whether entries can be exited on same bar intrabar.
+      allow_same_bar_exit_entry (bool) - whether entries can be exited on same bar intrabar,
+      session ("24h" default, or "HH:MM-HH:MM") and sessionTimezone - trades only on bars
+      inside the session; indicators still use every bar.
     Returns dict with trade list and per-bar indicators for parity checks.
     """
     # Load presets if not provided explicitly
@@ -376,7 +379,11 @@ def run_backtest(candles: List[Dict[str, Any]], params: Dict[str, Any]) -> Dict[
             short_count -= 1
 
     # Main loop
+    tradeable = tradeable_mask([c.get("time") for c in candles], params.get("session"),
+                               str(params.get("sessionTimezone", DEFAULT_TIMEZONE)))
     for i, c in enumerate(candles):
+        if not tradeable[i]:
+            continue
         time = c.get("time")
         open_p = c["open"]
         high = c["high"]

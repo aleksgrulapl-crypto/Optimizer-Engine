@@ -79,6 +79,8 @@ def main() -> None:
     parser.add_argument("--commission-pct", type=float, default=0.0)
     parser.add_argument("--position-size", type=float, default=1.0)
     parser.add_argument("--pyramiding", type=int, default=1)
+    parser.add_argument("--session", default="24h", help="24h (default) or HH:MM-HH:MM exchange time; trades only inside it.")
+    parser.add_argument("--session-timezone", default="America/New_York")
 
     # Optional explicit strategy params to exactly match TradingView setup.
     parser.add_argument("--st-multiplier", type=float, default=None)
@@ -106,6 +108,8 @@ def main() -> None:
         "commission_pct": args.commission_pct,
         "position_size": args.position_size,
         "pyramiding": args.pyramiding,
+        "session": args.session,
+        "sessionTimezone": args.session_timezone,
         "stMultiplier": args.st_multiplier if args.st_multiplier is not None else preset.get("stMultiplier"),
         "stPeriod": args.st_period if args.st_period is not None else preset.get("stPeriod"),
         "atrSLmult": args.atr_sl_mult if args.atr_sl_mult is not None else preset.get("atrSLmult"),

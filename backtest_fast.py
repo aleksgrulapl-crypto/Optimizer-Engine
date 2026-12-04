@@ -12,6 +12,7 @@ import numpy as np
 from numba import njit
 
 from presets import get_presets
+from session import DEFAULT_TIMEZONE, tradeable_mask
 
 _REASONS = ("", "sl", "tp", "reverse", "eod")
 _SL, _TP, _REVERSE, _EOD = 1, 2, 3, 4
@@ -164,7 +165,7 @@ def _record(out_i, tr_side, tr_entry_bar, tr_exit_bar, tr_entry_px, tr_exit_px, 
 @njit(cache=True)
 def _simulate(open_, high, low, close, atr, trend, ema,
               max_candle_atr, atr_sl_mult, atr_tp_mult, slippage, commission_pct, position_size,
-              pyramiding, ohlc, same_bar):
+              pyramiding, ohlc, same_bar, tradeable):
     n = len(close)
     cap = max(pyramiding, 1) + 1
     p_side = np.zeros(cap, dtype=np.int8)  # 1 long, -1 short
@@ -187,6 +188,8 @@ def _simulate(open_, high, low, close, atr, trend, ema,
     nt = 0
 
     for i in range(n):
+        if not tradeable[i]:
+            continue
         o = open_[i]
         h = high[i]
         l = low[i]
@@ -347,6 +350,13 @@ class _CandleArrays:
         self._atr: Dict[int, np.ndarray] = {}
         self._st: Dict[Tuple[int, float], Tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
         self._ema: Dict[int, np.ndarray] = {}
+        self._tradeable: Dict[Tuple[Any, str], np.ndarray] = {}
+
+    def tradeable(self, spec: Any, timezone: str) -> np.ndarray:
+        key = (spec, timezone)
+        if key not in self._tradeable:
+            self._tradeable[key] = tradeable_mask(self.times, spec, timezone)
+        return self._tradeable[key]
 
     def atr(self, period: int) -> np.ndarray:
         if period not in self._atr:
@@ -422,6 +432,7 @@ def run_backtest(candles: List[Dict[str, Any]], params: Dict[str, Any],
         data.open, data.high, data.low, data.close, atr, trend, ema,
                 max_candle_atr, atr_sl, atr_tp, slippage, commission_pct, position_size,
         pyramiding, ohlc, same_bar,
+        data.tradeable(params.get("session"), str(params.get("sessionTimezone", DEFAULT_TIMEZONE))),
     )
 
     times = data.times

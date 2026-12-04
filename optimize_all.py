@@ -54,6 +54,8 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "commission_pct": 0.0,
         "position_size": 1.0,
         "pyramiding": 1,
+        "session": "24h",
+        "session_timezone": "America/New_York",
     },
     "parity": {
         "require_tv_export": True,
@@ -209,7 +211,42 @@ def discover_tsvs_auto() -> List[Dict[str, Any]]:
     if not data_dir.exists():
         return tickers
     timeframe_suffix = re.compile(r"_(\d+[mhd])$", re.IGNORECASE)
-    for path in sorted(data_dir.glob("*.tsv")):
+    # Raw downloads such as MU60.bats (or MU_60.bats) are read directly; the
+    # loader auto-detects the delimiter, so no manual renaming is needed.
+    # TradingView exports, e.g. "BATS_AAPL, 15_4bfe3.csv" (EXCHANGE_SYMBOL, TF_hash).
+    tv_name = re.compile(r"^(?:[A-Za-z0-9]+_)?([A-Za-z0-9.\-]+),\s*(\d+|\d*[DdWw])(?:_[0-9a-f]+)?$")
+    bats_name = re.compile(r"^(.+?)_?(\d+)([mhd]?)$", re.IGNORECASE)
+    paths = sorted(data_dir.glob("*.tsv"))
+    tsv_stems = {p.stem.lower() for p in paths}
+    paths += [p for p in sorted(data_dir.glob("*.bats")) if p.stem.lower() not in tsv_stems]
+    paths += [p for p in sorted(data_dir.glob("*.csv")) if tv_name.match(p.stem)]
+    for path in paths:
+        tv = tv_name.match(path.stem) if path.suffix.lower() == ".csv" else None
+        if tv:
+            tf = tv.group(2).lower()
+            timeframe = tf + "m" if tf.isdigit() else tf
+            tickers.append({
+                "symbol": tv.group(1),
+                "timeframe": timeframe,
+                "tsv": str(path),
+                "tv_export": None,
+                "parity_ok": False,
+                "Status": "Incomplete",
+            })
+            continue
+        if path.suffix.lower() == ".bats":
+            m = bats_name.match(path.stem)
+            symbol = m.group(1) if m else path.stem
+            timeframe = f"{m.group(2)}{m.group(3).lower() or 'm'}" if m else "15m"
+            tickers.append({
+                "symbol": symbol,
+                "timeframe": timeframe,
+                "tsv": str(path),
+                "tv_export": None,
+                "parity_ok": False,
+                "Status": "Incomplete",
+            })
+            continue
         symbol = path.stem.split("_")[0]
         match = timeframe_suffix.search(path.stem)
         timeframe = match.group(1).lower() if match else "15m"

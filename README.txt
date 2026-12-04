@@ -113,6 +113,16 @@ Strategy selection (Supertrend or Day Box):
    Extended hours: like Supertrend, Day Box trades every bar in the TSV (pre/after-market included);
    no session filter is applied and the previous day's high/low box includes extended-hours bars.
 
+Sessions (24h data vs. ETH/RTH parity):
+   By default every bar in the file is tradeable (full 24h). To trade only inside a
+   window, set execution.session in the yaml (also execution.session_timezone,
+   default America/New_York) or pass --session to export_trades.py, e.g.
+   "09:30-16:00" (RTH) or "04:00-20:00" (ETH). Indicators (ATR, Supertrend, EMA and
+   the Day Box previous-day range) always use ALL bars; only opening/closing trades is
+   restricted to the window. Positions held outside the window are managed again on the
+   next in-session bar (gaps fill at that bar's open). Because 24h data changes the
+   indicators, re-run parity against a TradingView export of the same 24h dataset.
+
 Tests:
    python -m unittest discover -s tests -v
 
