@@ -10,8 +10,8 @@
 tickers:
   - symbol: AAPL
     timeframe: 15m
-    tsv: data/AAPL_15m.tsv
-    tv_export: null
+    tsv: "data/BATS_AAPL, 15_4bfe3.csv"
+    tv_export: "AutoTrader_15M_(Parametric)_NASDAQ_AAPL_2026-12-04_ac471.csv"
     parity_ok: true
     Status: Incomplete
 
