@@ -123,6 +123,19 @@ Sessions (24h data vs. ETH/RTH parity):
    next in-session bar (gaps fill at that bar's open). Because 24h data changes the
    indicators, re-run parity against a TradingView export of the same 24h dataset.
 
+Fill model (Supertrend, TradingView parity):
+   execution.fill_model (export_trades.py --fill-model) is "next_open" by default in the
+   yaml config: Pine's execution - signals on a bar's close fill at the NEXT bar's open,
+   exit levels use the previous bar's ATR and only go live the bar after entry, signals wait
+   for the EMA warm-up (emaLen bars), one position at a time, gaps fill at the open and
+   TradingView's high/low ordering decides bars that touch both stop and target.
+   execution.tick_size (--tick-size, default 0.01) snaps opens to the tick and rounds stop/
+   target away from entry. "close" keeps the legacy fill-at-signal-close model.
+   Verified: AAPL 15m (ST 10/2.1, EMA 150, SL 2.9, TP 2.2, maxEntryCandleATR 1.5) matches all
+   166 TradingView trades exactly:
+   python export_trades.py -i "data\BATS_AAPL, 15_4bfe3.csv" -t AAPL --timeframe 15M -o t.csv --fill-model next_open --tick-size 0.01 --st-multiplier 2.1 --st-period 10 --atr-sl-mult 2.9 --atr-tp-mult 2.2 --ema-len 150 --max-entry-candle-atr 1.5
+   python compare_parity.py t.csv "AutoTrader_15M_(Parametric)_NASDAQ_AAPL_2026-12-04_ac471.csv"
+
 Tests:
    python -m unittest discover -s tests -v
 

@@ -332,6 +332,129 @@ def _simulate(open_, high, low, close, atr, trend, ema,
             tr_pnl, tr_gross, tr_comm, tr_reason)
 
 
+@njit(cache=True)
+def _tv_exit_code(is_long, stop, limit, o, h, l):
+    """1 = stop, 2 = limit, 0 = none; returns (code, gap) where gap means fill at the open."""
+    if is_long:
+        if o <= stop:
+            return 1, True
+        if o >= limit:
+            return 2, True
+        hit_stop = l <= stop
+        hit_limit = h >= limit
+    else:
+        if o >= stop:
+            return 1, True
+        if o <= limit:
+            return 2, True
+        hit_stop = h >= stop
+        hit_limit = l <= limit
+    if hit_stop and hit_limit:
+        high_first = (h - o) < (o - l)
+        if is_long:
+            return (2 if high_first else 1), False
+        return (1 if high_first else 2), False
+    if hit_stop:
+        return 1, False
+    if hit_limit:
+        return 2, False
+    return 0, False
+
+
+@njit(cache=True)
+def _simulate_next_open(open_, high, low, close, atr, trend, ema, ema_len,
+                        max_candle_atr, atr_sl_mult, atr_tp_mult, slippage, commission_pct,
+                        position_size, tick, tradeable):
+    """Mirror of backtest_engine._run_next_open (Pine/TradingView execution)."""
+    n = len(close)
+    tr_side = np.empty(n + 1, dtype=np.int8)
+    tr_entry_bar = np.empty(n + 1, dtype=np.int64)
+    tr_exit_bar = np.empty(n + 1, dtype=np.int64)
+    tr_entry_px = np.empty(n + 1)
+    tr_exit_px = np.empty(n + 1)
+    tr_size = np.empty(n + 1)
+    tr_pnl = np.empty(n + 1)
+    tr_gross = np.empty(n + 1)
+    tr_comm = np.empty(n + 1)
+    tr_reason = np.empty(n + 1, dtype=np.int8)
+    nt = 0
+    pos_side = 0
+    pos_px = 0.0
+    pos_bar = 0
+    pending = 0
+
+    for i in range(n):
+        if not tradeable[i]:
+            continue
+        o = open_[i]
+        fill_open = np.round(np.floor(o / tick + 0.5 + 1e-9) * tick, 8) if tick > 0 else o
+        filled_now = False
+        if pending != 0:
+            side = pending
+            pending = 0
+            if pos_side != 0 and pos_side != side:
+                fill = fill_open - slippage if pos_side == 1 else fill_open + slippage
+                _record(nt, tr_side, tr_entry_bar, tr_exit_bar, tr_entry_px, tr_exit_px, tr_size,
+                        tr_pnl, tr_gross, tr_comm, tr_reason,
+                        pos_side, pos_bar, pos_px, position_size, fill, 3, i, commission_pct)
+                nt += 1
+                pos_side = 0
+            if pos_side == 0:
+                pos_side = side
+                pos_px = fill_open + slippage if side == 1 else fill_open - slippage
+                pos_bar = i
+                filled_now = True
+
+        if pos_side != 0 and not filled_now and i > 0 and not np.isnan(atr[i - 1]):
+            a = atr[i - 1]
+            is_long = pos_side == 1
+            if is_long:
+                stop = pos_px - a * atr_sl_mult
+                limit = pos_px + a * atr_tp_mult
+            else:
+                stop = pos_px + a * atr_sl_mult
+                limit = pos_px - a * atr_tp_mult
+            if tick > 0:
+                if is_long:
+                    stop = np.round(np.floor(stop / tick + 1e-9) * tick, 8)
+                    limit = np.round(np.ceil(limit / tick - 1e-9) * tick, 8)
+                else:
+                    stop = np.round(np.ceil(stop / tick - 1e-9) * tick, 8)
+                    limit = np.round(np.floor(limit / tick + 1e-9) * tick, 8)
+            code, gap = _tv_exit_code(is_long, stop, limit, o, high[i], low[i])
+            if code != 0:
+                if gap:
+                    level = fill_open
+                else:
+                    level = stop if code == 1 else limit
+                worse = slippage if code == 1 else -slippage
+                fill = level + worse if is_long else level - worse
+                _record(nt, tr_side, tr_entry_bar, tr_exit_bar, tr_entry_px, tr_exit_px, tr_size,
+                        tr_pnl, tr_gross, tr_comm, tr_reason,
+                        pos_side, pos_bar, pos_px, position_size, fill, code, i, commission_pct)
+                nt += 1
+                pos_side = 0
+
+        if i >= ema_len and i > 0 and not np.isnan(atr[i]):
+            ref = atr[i - 1] if not np.isnan(atr[i - 1]) else atr[i]
+            if abs(close[i] - o) < ref * max_candle_atr:
+                if trend[i] == 1 and trend[i - 1] == -1 and ema[i] > ema[i - 1]:
+                    pending = 1
+                elif trend[i] == -1 and trend[i - 1] == 1 and ema[i] < ema[i - 1]:
+                    pending = -1
+
+    if pos_side != 0:
+        last = close[n - 1]
+        fill = last - slippage if pos_side == 1 else last + slippage
+        _record(nt, tr_side, tr_entry_bar, tr_exit_bar, tr_entry_px, tr_exit_px, tr_size,
+                tr_pnl, tr_gross, tr_comm, tr_reason,
+                pos_side, pos_bar, pos_px, position_size, fill, 4, n - 1, commission_pct)
+        nt += 1
+
+    return (nt, tr_side, tr_entry_bar, tr_exit_bar, tr_entry_px, tr_exit_px, tr_size,
+            tr_pnl, tr_gross, tr_comm, tr_reason)
+
+
 # Randomized sampling touches every (period, multiplier, emaLen) combination,
 # so unbounded caches grow to gigabytes; keep them small.
 _MAX_CACHED_SERIES = 48
@@ -428,12 +551,19 @@ def run_backtest(candles: List[Dict[str, Any]], params: Dict[str, Any],
     up, dn, trend = data.supertrend(st_period, st_mult)
     ema = data.ema(ema_len)
 
-    (nt, side, entry_bar, exit_bar, entry_px, exit_px, size, pnl, gross, comm, reason) = _simulate(
-        data.open, data.high, data.low, data.close, atr, trend, ema,
-                max_candle_atr, atr_sl, atr_tp, slippage, commission_pct, position_size,
-        pyramiding, ohlc, same_bar,
-        data.tradeable(params.get("session"), str(params.get("sessionTimezone", DEFAULT_TIMEZONE))),
-    )
+    tradeable = data.tradeable(params.get("session"), str(params.get("sessionTimezone", DEFAULT_TIMEZONE)))
+    if params.get("fill_model", "close") == "next_open":
+        (nt, side, entry_bar, exit_bar, entry_px, exit_px, size, pnl, gross, comm, reason) = _simulate_next_open(
+            data.open, data.high, data.low, data.close, atr, trend, ema, ema_len,
+            max_candle_atr, atr_sl, atr_tp, slippage, commission_pct, position_size,
+            float(params.get("tick_size", 0.0)), tradeable,
+        )
+    else:
+        (nt, side, entry_bar, exit_bar, entry_px, exit_px, size, pnl, gross, comm, reason) = _simulate(
+            data.open, data.high, data.low, data.close, atr, trend, ema,
+            max_candle_atr, atr_sl, atr_tp, slippage, commission_pct, position_size,
+            pyramiding, ohlc, same_bar, tradeable,
+        )
 
     times = data.times
     trade_dicts = []

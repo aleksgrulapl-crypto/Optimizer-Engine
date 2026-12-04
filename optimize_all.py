@@ -56,6 +56,9 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "pyramiding": 1,
         "session": "24h",
         "session_timezone": "America/New_York",
+        # "next_open" = Pine/TradingView execution (fills at next bar open); "close" = legacy.
+        "fill_model": "next_open",
+        "tick_size": 0.01,
     },
     "parity": {
         "require_tv_export": True,
