@@ -327,10 +327,12 @@ def _tv_exit(is_long: bool, stop: float, limit: float, o: float, h: float, l: fl
 
 
 def _run_next_open(candles, params, atr, trend, ema, tradeable, ema_len, max_candle_atr,
-                   atr_sl_mult, atr_tp_mult):
+                   atr_sl_mult, atr_tp_mult, fill_on_close=False):
     """Pine-style execution: signals are evaluated on a bar's close and market orders
-    fill at the next bar's open; exit levels use the previous bar's ATR and are only
-    live from the bar after entry. Signals wait for the SMA-seeded EMA (bar emaLen)."""
+    fill at the next bar's open (or, with fill_on_close, at that same bar's close, as
+    Pine's process_orders_on_close=true does); exit levels use the previous bar's ATR
+    and are only live from the bar after entry. Signals wait for the SMA-seeded EMA
+    (bar emaLen)."""
     slippage = float(params.get("slippage", 0.0))
     commission_pct = float(params.get("commission_pct", 0.0))
     size = float(params.get("position_size", params.get("contracts", 1.0)))
@@ -351,6 +353,17 @@ def _run_next_open(candles, params, atr, trend, ema, tradeable, ema_len, max_can
             "exit_reason": reason, "entry_bar_index": ebar, "exit_bar_index": i,
         })
 
+    def enter(side: str, px: float, i: int) -> bool:
+        nonlocal pos
+        if pos is not None and pos[0] != side:
+            close_pos(px - slippage if pos[0] == "long" else px + slippage, "reverse", i)
+            pos = None
+        if pos is None:
+            entry = px + slippage if side == "long" else px - slippage
+            pos = (side, entry, i, candles[i].get("time"))
+            return True
+        return False
+
     for i in range(n):
         if not tradeable[i]:
             continue
@@ -360,13 +373,7 @@ def _run_next_open(candles, params, atr, trend, ema, tradeable, ema_len, max_can
         filled_now = False
         if pending is not None:
             side, pending = pending, None
-            if pos is not None and pos[0] != side:
-                close_pos(fill_open - slippage if pos[0] == "long" else fill_open + slippage, "reverse", i)
-                pos = None
-            if pos is None:
-                entry = fill_open + slippage if side == "long" else fill_open - slippage
-                pos = (side, entry, i, c.get("time"))
-                filled_now = True
+            filled_now = enter(side, fill_open, i)
 
         if pos is not None and not filled_now and i > 0 and atr[i - 1] is not None:
             a = atr[i - 1]
@@ -388,10 +395,16 @@ def _run_next_open(candles, params, atr, trend, ema, tradeable, ema_len, max_can
         if i >= ema_len and i > 0 and atr[i] is not None and trend[i] is not None and trend[i - 1] is not None:
             ref = atr[i - 1] if atr[i - 1] is not None else atr[i]
             if abs(cl - o) < ref * max_candle_atr:
+                sig = None
                 if trend[i] == 1 and trend[i - 1] == -1 and ema[i] > ema[i - 1]:
-                    pending = "long"
+                    sig = "long"
                 elif trend[i] == -1 and trend[i - 1] == 1 and ema[i] < ema[i - 1]:
-                    pending = "short"
+                    sig = "short"
+                if sig is not None:
+                    if fill_on_close:
+                        enter(sig, cl, i)
+                    else:
+                        pending = sig
 
     if pos is not None:
         last = candles[-1]["close"]
@@ -414,7 +427,9 @@ def run_backtest(candles: List[Dict[str, Any]], params: Dict[str, Any]) -> Dict[
       fill_model ("close" default, or "next_open" for Pine/TradingView execution: orders fill
       at the next bar open, exit levels use the previous bar's ATR and start the bar after
       entry, signals wait for emaLen bars, one position, TradingView stop/limit ordering),
-      tick_size (next_open only: rounds exit levels to the tick).
+      "signal_close" = same as next_open but entries fill at the signal bar's close (Pine
+      process_orders_on_close=true, matches the updated AutoTrader script),
+      tick_size (next_open/signal_close: rounds exit levels to the tick).
     Returns dict with trade list and per-bar indicators for parity checks.
     """
     # Load presets if not provided explicitly
@@ -499,9 +514,11 @@ def run_backtest(candles: List[Dict[str, Any]], params: Dict[str, Any]) -> Dict[
     tradeable = tradeable_mask([c.get("time") for c in candles], params.get("session"),
                                str(params.get("sessionTimezone", DEFAULT_TIMEZONE)))
 
-    if params.get("fill_model", "close") == "next_open":
+    fill_model = params.get("fill_model", "close")
+    if fill_model in ("next_open", "signal_close"):
         trade_dicts = _run_next_open(candles, params, atr, trend, emaTrend, tradeable, emaLen,
-                                     maxEntryCandleATR, atrSLmult, atrTPmult)
+                                     maxEntryCandleATR, atrSLmult, atrTPmult,
+                                     fill_on_close=fill_model == "signal_close")
         return {"trade_dicts": trade_dicts, "indicators": {
             "tr": tr, "atr": atr, "up": up, "dn": dn, "trend": trend,
             "ema": emaTrend, "emaUp": emaUp, "emaDown": emaDown}}

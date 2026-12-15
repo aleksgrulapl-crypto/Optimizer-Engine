@@ -364,7 +364,7 @@ def _tv_exit_code(is_long, stop, limit, o, h, l):
 @njit(cache=True)
 def _simulate_next_open(open_, high, low, close, atr, trend, ema, ema_len,
                         max_candle_atr, atr_sl_mult, atr_tp_mult, slippage, commission_pct,
-                        position_size, tick, tradeable):
+                        position_size, tick, tradeable, fill_on_close):
     """Mirror of backtest_engine._run_next_open (Pine/TradingView execution)."""
     n = len(close)
     tr_side = np.empty(n + 1, dtype=np.int8)
@@ -438,10 +438,27 @@ def _simulate_next_open(open_, high, low, close, atr, trend, ema, ema_len,
         if i >= ema_len and i > 0 and not np.isnan(atr[i]):
             ref = atr[i - 1] if not np.isnan(atr[i - 1]) else atr[i]
             if abs(close[i] - o) < ref * max_candle_atr:
+                sig = 0
                 if trend[i] == 1 and trend[i - 1] == -1 and ema[i] > ema[i - 1]:
-                    pending = 1
+                    sig = 1
                 elif trend[i] == -1 and trend[i - 1] == 1 and ema[i] < ema[i - 1]:
-                    pending = -1
+                    sig = -1
+                if sig != 0:
+                    if not fill_on_close:
+                        pending = sig
+                    else:
+                        px = close[i]
+                        if pos_side != 0 and pos_side != sig:
+                            fill = px - slippage if pos_side == 1 else px + slippage
+                            _record(nt, tr_side, tr_entry_bar, tr_exit_bar, tr_entry_px, tr_exit_px, tr_size,
+                                    tr_pnl, tr_gross, tr_comm, tr_reason,
+                                    pos_side, pos_bar, pos_px, position_size, fill, 3, i, commission_pct)
+                            nt += 1
+                            pos_side = 0
+                        if pos_side == 0:
+                            pos_side = sig
+                            pos_px = px + slippage if sig == 1 else px - slippage
+                            pos_bar = i
 
     if pos_side != 0:
         last = close[n - 1]
@@ -552,11 +569,12 @@ def run_backtest(candles: List[Dict[str, Any]], params: Dict[str, Any],
     ema = data.ema(ema_len)
 
     tradeable = data.tradeable(params.get("session"), str(params.get("sessionTimezone", DEFAULT_TIMEZONE)))
-    if params.get("fill_model", "close") == "next_open":
+    fill_model = params.get("fill_model", "close")
+    if fill_model in ("next_open", "signal_close"):
         (nt, side, entry_bar, exit_bar, entry_px, exit_px, size, pnl, gross, comm, reason) = _simulate_next_open(
             data.open, data.high, data.low, data.close, atr, trend, ema, ema_len,
             max_candle_atr, atr_sl, atr_tp, slippage, commission_pct, position_size,
-            float(params.get("tick_size", 0.0)), tradeable,
+            float(params.get("tick_size", 0.0)), tradeable, fill_model == "signal_close",
         )
     else:
         (nt, side, entry_bar, exit_bar, entry_px, exit_px, size, pnl, gross, comm, reason) = _simulate(

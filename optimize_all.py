@@ -56,8 +56,9 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "pyramiding": 1,
         "session": "24h",
         "session_timezone": "America/New_York",
-        # "next_open" = Pine/TradingView execution (fills at next bar open); "close" = legacy.
-        "fill_model": "next_open",
+        # "signal_close" = updated Pine (process_orders_on_close=true: fills at the signal bar's close);
+        # "next_open" = old Pine (fills at next bar open); "close" = legacy.
+        "fill_model": "signal_close",
         "tick_size": 0.01,
     },
     "parity": {

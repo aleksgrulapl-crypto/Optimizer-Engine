@@ -124,9 +124,13 @@ Sessions (24h data vs. ETH/RTH parity):
    indicators, re-run parity against a TradingView export of the same 24h dataset.
 
 Fill model (Supertrend, TradingView parity):
-   execution.fill_model (export_trades.py --fill-model) is "next_open" by default in the
-   yaml config: Pine's execution - signals on a bar's close fill at the NEXT bar's open,
-   exit levels use the previous bar's ATR and only go live the bar after entry, signals wait
+   execution.fill_model (export_trades.py --fill-model) is "signal_close" by default in the
+   optimizer config: it matches the updated Pine script (process_orders_on_close=true,
+   pyramiding=0) - signals on a bar's close fill at THAT bar's close; one position at a time,
+   an opposite signal reverses at the close. Exit levels still use the previous bar's ATR and
+   only go live the bar after entry. "next_open" is the old Pine model (fill at the NEXT bar's open;
+   re-run parity against a TradingView export from the matching script version). The rest below applies
+   to both: exit levels use the previous bar's ATR and only go live the bar after entry, signals wait
    for the EMA warm-up (emaLen bars), one position at a time, gaps fill at the open and
    TradingView's high/low ordering decides bars that touch both stop and target.
    execution.tick_size (--tick-size, default 0.01) snaps opens to the tick and rounds stop/
