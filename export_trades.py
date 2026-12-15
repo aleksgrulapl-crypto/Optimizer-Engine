@@ -81,10 +81,11 @@ def main() -> None:
     parser.add_argument("--pyramiding", type=int, default=1)
     parser.add_argument("--session", default="24h", help="24h (default) or HH:MM-HH:MM exchange time; trades only inside it.")
     parser.add_argument("--session-timezone", default="America/New_York")
-    parser.add_argument("--fill-model", choices=["close", "next_open"], default="close",
-                        help="next_open = Pine/TradingView execution (fills at next bar open).")
+    parser.add_argument("--fill-model", choices=["close", "next_open", "signal_close"], default="close",
+                        help="signal_close = updated Pine (process_orders_on_close=true, fills at the "
+                             "signal bar's close); next_open = old Pine (fills at next bar open).")
     parser.add_argument("--tick-size", type=float, default=0.0,
-                        help="Round exit levels to this tick (next_open only), e.g. 0.01.")
+                        help="Round exit levels to this tick (next_open/signal_close), e.g. 0.01.")
 
     # Optional explicit strategy params to exactly match TradingView setup.
     parser.add_argument("--st-multiplier", type=float, default=None)
